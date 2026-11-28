@@ -540,6 +540,7 @@ document.addEventListener("DOMContentLoaded", function () {
       })
         .then((response) => {
           if (response.ok) {
+            if (window.gtag) gtag('event', 'contact_form');
             form.reset();
             thankYou.classList.remove("hidden", "text-red-500");
             thankYou.textContent = "Thanks! We've received your message.";
@@ -640,6 +641,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const payload = new FormData(form);
     payload.set("reference", reference);
+    if (window.gtag) gtag('event', 'retreat_interest');
 
     // Build the Stripe URL now, while the field values are still in hand.
     const stripeUrl = new URL(HC_RETREAT_PAYMENT_LINK);
@@ -711,6 +713,7 @@ if (communityEmailForm) {
       }
 
       communityEmailForm.reset();
+      if (window.gtag) gtag('event', 'community_signup');
 
       if (communityThankYou) {
         communityThankYou.classList.remove("hidden");
@@ -1293,6 +1296,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             if (res.ok) {
+              if (window.gtag) gtag('event', c.form === 'vendorFormNY' ? 'vendor_application' : 'partnership_inquiry');
               form.reset();
               if (thanks) thanks.classList.remove("hidden");
             } else {
@@ -1725,6 +1729,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const data = await res.json().catch(() => ({ ok: res.ok }));
 
       if (data && data.ok) {
+        if (window.gtag) gtag('event', 'retreat_info');
         form.reset();
         if (thanks) thanks.classList.remove("hidden");
       } else {

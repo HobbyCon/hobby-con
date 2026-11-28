@@ -894,6 +894,7 @@
 
           var payload = new FormData(form);
           payload.set("reference", reference);
+          if (window.gtag) gtag('event', 'tournament_signup');
 
           // Build the checkout URL now, while we have the field values.
           var url = checkout +
