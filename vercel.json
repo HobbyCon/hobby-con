@@ -7,6 +7,7 @@
     { "source": "/homepage", "destination": "/", "permanent": true },
     { "source": "/main", "destination": "/", "permanent": true },
 
+    { "source": "/mahjong-retreat", "destination": "/retreats", "permanent": false },
     { "source": "/retreat", "destination": "/retreats", "permanent": true },
     { "source": "/retreat2026", "destination": "/retreats", "permanent": true },
     { "source": "/retreats2026", "destination": "/retreats", "permanent": true },
