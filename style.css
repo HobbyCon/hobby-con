@@ -256,22 +256,22 @@ html { scroll-behavior: smooth; }
   stroke: #6366f1;
 }
 
-/* 🧩 Collecting */
+/* Collecting & Curating (orange) */
 .zone-collecting {
-  background: #fffcdf;         /* soft yellow tint */
-  border-color: #fde68a;
+  background: #fff7ed;
+  border-color: #fed7aa;
 }
 .zone-collecting svg {
-  stroke: #d9a806;
+  stroke: #ea580c;
 }
 
-/* 🧵 Craft */
+/* DIY & Crafting (yellow) */
 .zone-craft {
-  background: #f0f9ff;         /* soft sky tint */
-  border-color: #bae6fd;
+  background: #fffcdf;
+  border-color: #fde68a;
 }
 .zone-craft svg {
-  stroke: #0284c7;
+  stroke: #d9a806;
 }
 
 /* 🔬 Science */
@@ -285,20 +285,20 @@ html { scroll-behavior: smooth; }
 
 /* 🏃 Sports & Movement */
 .zone-sports {
-  background: #ffecf9;         /* soft purple tint */
-  border-color: #ffd3f0;
-}
-.zone-sports svg {
-  stroke: #ed3ab1;
-}
-
-/* 🍳 Food */
-.zone-food {
-  background: #faf5ff;         /* soft violet tint */
+  background: #faf5ff;         /* soft purple tint */
   border-color: #e9d5ff;
 }
-.zone-food svg {
+.zone-sports svg {
   stroke: #c026d3;
+}
+
+/* Food & Beverage (sky blue) */
+.zone-food {
+  background: #f0f9ff;
+  border-color: #bae6fd;
+}
+.zone-food svg {
+  stroke: #0284c7;
 }
 
 /* 🎭 Performance */
@@ -310,13 +310,13 @@ html { scroll-behavior: smooth; }
   stroke: #7c3aed;
 }
 
-/* 🤝 Volunteering (your orange example) */
+/* Volunteering & Service (violet) */
 .zone-volunteering {
-  background: #fff7ed;         /* very light orange tint */
-  border-color: #fed7aa;
+  background: #faf5ff;
+  border-color: #e9d5ff;
 }
 .zone-volunteering svg {
-  stroke: #ea580c;
+  stroke: #ed3ab1;
 }
 
 /* ---------------------------
