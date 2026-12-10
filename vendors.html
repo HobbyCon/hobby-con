@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Gaegu:wght@400;700&display=swap"
       rel="stylesheet"
     />
 
@@ -207,7 +207,7 @@
           <h2 class="text-3xl md:text-5xl font-bold text-slate-900 leading-[1.05]">
             Vendor Applications
           </h2>
-          <p class="mt-4 text-base md:text-lg text-slate-600 leading-relaxed">
+          <p class="mt-4 text-base md:text-lg text-slate-600 leading-relaxed hc-sub">
             We're so excited to partner with diverse vendors to create a vibrant and engaging experience!
           </p>
         </div>    
@@ -271,11 +271,30 @@
 
           <div class="mt-8">
 
+        <div id="clubFairCard" class="hc-card bg-white border border-slate-200 rounded-3xl p-7 md:p-8 mb-6">
+          <div class="flex items-start justify-between gap-4 flex-wrap">
+            <div class="min-w-0">
+              <h3 class="text-xl font-bold text-purple-700">Club Fair Presented by HobbyCon</h3>
+              <p class="mt-1 text-sm text-slate-600">New York, NY &middot; Club Fair Application<br />April 2027</p>
+            </div>
+            <button
+              type="button"
+              id="toggleVendorFormCF"
+              class="shrink-0 hc-btn hc-btn-primary px-6 py-3 text-base"
+              aria-expanded="false"
+              aria-controls="vendorFormPanelCF"
+            >
+              Apply
+              <i data-feather="arrow-up-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
         <div id="vendorCardNY" class="hc-card bg-white border border-slate-200 rounded-3xl p-7 md:p-8 mb-6">
           <div class="flex items-start justify-between gap-4 flex-wrap">
             <div class="min-w-0">
               <h3 class="text-xl font-bold text-purple-700">HobbyCon 2027 (NY)</h3>
-              <p class="mt-1 text-sm text-slate-600">New York, NY &middot; Vendor Application<br />Spring 2027 (TBD)</p>
+              <p class="mt-1 text-sm text-slate-600">New York, NY &middot; Vendor Application<br />Fall 2027 (TBD)</p>
             </div>
             <button
               type="button"
@@ -730,6 +749,11 @@
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
 
                       <label class="hc-check">
+                        <input type="checkbox" name="identifiers[]" value="aapi">
+                        <span>Asian/AAPI-owned</span>
+                      </label>
+
+                      <label class="hc-check">
                         <input type="checkbox" name="identifiers[]" value="black">
                         <span>Black-owned</span>
                       </label>
@@ -745,8 +769,8 @@
                       </label>
 
                       <label class="hc-check">
-                        <input type="checkbox" name="identifiers[]" value="aapi">
-                        <span>Asian/AAPI-owned</span>
+                        <input type="checkbox" name="identifiers[]" value="lgbtq">
+                        <span>LGBTQ+-owned</span>
                       </label>
 
                       <label class="hc-check">
@@ -755,18 +779,8 @@
                       </label>
 
                       <label class="hc-check">
-                        <input type="checkbox" name="identifiers[]" value="immigrant">
-                        <span>Immigrant-owned</span>
-                      </label>
-
-                      <label class="hc-check">
-                        <input type="checkbox" name="identifiers[]" value="woman">
-                        <span>Woman-owned</span>
-                      </label>
-
-                      <label class="hc-check">
-                        <input type="checkbox" name="identifiers[]" value="lgbtq">
-                        <span>LGBTQ+-owned</span>
+                        <input type="checkbox" name="identifiers[]" value="sustainable">
+                        <span>Sustainable/Eco-friendly</span>
                       </label>
 
                       <label class="hc-check">
@@ -775,13 +789,8 @@
                       </label>
 
                       <label class="hc-check">
-                        <input type="checkbox" name="identifiers[]" value="accessible">
-                        <span>Accessible</span>
-                      </label>
-
-                      <label class="hc-check">
-                        <input type="checkbox" name="identifiers[]" value="sustainable">
-                        <span>Sustainable</span>
+                        <input type="checkbox" name="identifiers[]" value="woman">
+                        <span>Woman-owned</span>
                       </label>
 
                     </div>
@@ -1305,15 +1314,6 @@
 
                   </div>
 
-                  <!-- Booth note: informational only, no questions. Setup details
-                       are confirmed with vendors after acceptance. -->
-                  <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
-                    <div class="text-xs text-slate-500">BOOTH NOTE</div>
-                    <p class="mt-1 text-sm text-slate-600 leading-relaxed">
-                      A standard vendor spot includes a table. Upgrades are available for purchase. Tents and canopies are vendor-provided and must fit within your assigned space. If your application is accepted, we will follow up with a questionnaire to confirm your setup.
-                    </p>
-                  </div>
-
                   <!-- Description (required) -->
                   <div>
                     <label for="ny_vendor_description" class="block text-sm font-semibold text-slate-900 mb-2">
@@ -1363,6 +1363,920 @@
                   </p>
 
                   <p id="vendorFormNYError" class="hidden text-rose-700 font-semibold">
+                    Something went wrong. Please try again, or email info@hobbycon.com.
+                  </p>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+
+<!-- CLUB FAIR form: a copy of the vendor form above with its own ids -->
+        <div id="vendorFormPanelCF" class="hidden fixed inset-0 z-[9998] overflow-y-auto bg-slate-900/60 p-4 sm:p-8" data-toggle-btn="toggleVendorFormCF">
+          <section class="relative w-full max-w-3xl mx-auto bg-white rounded-3xl shadow-2xl px-6 md:px-8 pb-6 md:pb-8 pt-16 my-4">
+            <button type="button" data-modal-back
+              class="absolute top-5 left-6 md:left-8 inline-flex items-center gap-1 rounded-full
+                     border border-slate-200 bg-white px-3 py-1.5 text-sm font-semibold
+                     text-slate-600 hover:text-slate-900 hover:bg-slate-50 z-10">
+              &#8592; Back</button>
+
+            <div class="w-full">
+              <form
+                id="vendorFormCF"
+                action="https://script.google.com/macros/s/AKfycby5pCWl6tMEGQ1_j9ZvEt7ORmQVct6nl0cYeUcS5k0EZ3RKjy2uBTWA6Y_29mCz0ERi/exec"
+                method="POST"
+                class="mt-6 p-0 md:p-0"
+              >
+                <!-- Identifies which event this submission is for -->
+                <input type="hidden" name="eventType" value="HobbyCon Club Fair" />
+                <!-- Must match SHARED_SECRET in the vendor application Apps Script.
+                     Not secret from the user (it is in page source) - it only
+                     deters drive-by bots. -->
+                <input type="hidden" name="token" value="TXr0IKaqLf4ryhE9IPqAcoWDOvAd3lJW" />
+                <!-- Anti-spam honeypot. Off-screen rather than display:none, which the
+                     better form-fillers know to skip. Named "fax" on purpose: "website"
+                     is a real field on this page, and reusing it here would throw away
+                     genuine submissions. Nothing visible, nothing tabbable, no label. -->
+                <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+                  <input type="text" name="fax" tabindex="-1" autocomplete="off" />
+                </div>
+                <!-- Seconds this page had been open when submit fired. main.js fills it in;
+                     a bot posting the raw form leaves it empty, which the script allows
+                     through rather than risk dropping a real submission from a broken JS
+                     load. Anything under 4 seconds is not a person typing. -->
+                <input type="hidden" name="formElapsed" value="" />
+
+                <!-- Header -->
+                <div class="mb-8">
+                  <h3 class="text-2xl md:text-3xl font-bold text-slate-900">
+                    Club Fair Presented by HobbyCon
+                  </h3>
+
+                  <div class="mt-2 text-slate-600 space-y-6 leading-relaxed">
+                    <p>
+                      Welcome to the Club Fair Application, presented by HobbyCon! We are so excited to welcome a variety of hobbies to our event. Applicants can expect to hear back 5-7 days after submission. If you have any questions or find any technical difficulties with this form, email
+                      <a href="mailto:info@hobbycon.com" class="font-semibold text-purple-700 hover:text-purple-900 underline">
+                        info@hobbycon.com</a>
+                      for assistance.
+                    </p>
+
+                  <div class="space-y-2">
+
+                    <p class="font-semibold text-slate-900">Welcome to HobbyCon</p>
+                    <p>
+                      HobbyCon is a one-of-a-kind gathering of learners and doers, where curiosity sparks discovery, passions are cultivated through practice, and communities form around shared interests. We aim to build a vibrant ecosystem of exploration and inclusiveness for every hobbyist.
+                    </p>
+
+                  <p class="pt-3 font-bold text-slate-900">What to Expect</p>
+                  <p>As a vendor you choose how to experience the Club Fair! We encourage you to make your table interactive with activities, giveaways, and other fun ways for visitors to jump in and engage with your hobby.</p>
+
+                  <p class="pt-3 font-bold text-slate-900">Tabling</p>
+                  <p>Vendors can expect a 6 ft table and 1 free vendor ticket. Tents and canopies are not allowed. In order to encourage our small clubs and local groups, pricing will vary:</p>
+
+                  <ul class="mt-2 space-y-2 text-slate-600 list-disc pl-6">
+                    <li><span class="font-semibold text-slate-900">Community Organizations/Clubs/Non-profits</span> $100/day</li>
+                    <li><span class="font-semibold text-slate-900">Businesses</span> $300/day</li>
+                    <li><span class="font-semibold text-slate-900">Upgrades</span> such as extra space and chairs are available for purchase, and you can add more vendor tickets at a discounted rate</li>
+                  </ul>
+
+                  <p class="pt-3 font-bold text-slate-900">Meetups</p>
+                  <p>Host a meetup for your hobby community at the Club Fair!</p>
+
+                  <p class="pt-3 font-bold text-slate-900">Puzzle Competitions</p>
+                  <p>Feel free to join us for Speed Puzzle Competitions throughout the day!</p>
+                  <ul class="mt-2 space-y-2 text-slate-600 list-disc pl-6">
+                    <li><span class="font-semibold text-slate-900">Individual</span>: Just you and your puzzle. Race the clock and the other solvers to finish first.</li>
+                    <li><span class="font-semibold text-slate-900">Pairs</span>: Grab a partner and work side by side to finish your puzzle before the other duos.</li>
+                    <li><span class="font-semibold text-slate-900">Teams</span>: Join a team of four, split up the work, and race to place the final piece.</li>
+                    <li><span class="font-semibold text-slate-900">Puzzle Chess</span>: A head-to-head match where two players take turns on the same puzzle against a chess clock.</li>
+                  </ul>
+                </div>
+                  </div>
+                </div>
+
+                <!-- Questions -->
+                <div class="space-y-6">
+                  <!-- Contact Name (required) -->
+                  <div>
+                    <label for="cf_contact_name" class="block text-sm font-semibold text-slate-900 mb-2">
+                      Contact Name *
+                    </label>
+                    <input
+                      type="text"
+                      id="cf_contact_name"
+                      name="contact_name"
+                      required
+                      autocomplete="name"
+                      class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                            focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300"
+                    />
+                  </div>
+
+                  <!-- Email (required) -->
+                  <div>
+                    <label for="cf_contact_email" class="block text-sm font-semibold text-slate-900 mb-2">
+                      Email *
+                    </label>
+                    <input
+                      type="email"
+                      id="cf_contact_email"
+                      name="contact_email"
+                      required
+                      autocomplete="email"
+                      class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                            focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300"
+                    />
+                  </div>
+
+                  <!-- Business / Brand Name (required) -->
+                  <div>
+                    <label for="cf_brand_name" class="block text-sm font-semibold text-slate-900 mb-2">
+                      Organization / Brand Name *
+                    </label>
+                    <input
+                      type="text"
+                      id="cf_brand_name"
+                      name="brand_name"
+                      required
+                      class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                            focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300"
+                    />
+                  </div>
+
+                  <!-- Phone (required) -->
+                  <div>
+                    <label for="cf_phone" class="block text-sm font-semibold text-slate-900 mb-2">
+                      Phone Number *
+                    </label>
+                    <input
+                      type="tel"
+                      inputmode="tel"
+                      id="cf_phone"
+                      name="phone"
+                      required
+                      pattern="(\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}"
+                      title="Enter a 10-digit phone number, for example (516) 456-7890"
+                      placeholder="(516) 456-7890"
+                      class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                            focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300"
+                    />
+                  </div>
+
+                  <!-- Website (optional) -->
+                  <div>
+                    <label for="cf_website" class="block text-sm font-semibold text-slate-900 mb-2">
+                      Website
+                    </label>
+                    <input
+                      type="text"
+                      id="cf_website"
+                      name="website"
+                      placeholder="https://..."
+                      class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                            focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300"
+                    />
+                  </div>
+
+                  <!-- Location (optional) -->
+                  <div>
+                    <label for="cf_location" class="block text-sm font-semibold text-slate-900 mb-2">
+                      Location
+                    </label>
+                    <input
+                      type="text"
+                      id="cf_location"
+                      name="location"
+                      placeholder="Business address or City, State"
+                      class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                            focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300"
+                    />
+                  </div>
+
+                  <!-- Social Media Handles (optional) -->
+                  <div>
+                    <label for="cf_socials" class="block text-sm font-semibold text-slate-900 mb-2">
+                      Social Media Handle(s)
+                    </label>
+                    <input
+                      type="text"
+                      id="cf_socials"
+                      name="socials"
+                      placeholder="@handle"
+                      class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                            focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300"
+                    />
+                  </div>
+
+
+                <!-- How Did You Hear of Us? (required) -->
+                <div>
+                  <label for="cf_hear_about" class="block text-sm font-semibold text-slate-900 mb-2">
+                    How did you hear about us? *
+                  </label>
+
+                  <select
+                    id="cf_hear_about"
+                    name="hear_about"
+                    required
+                    data-other-select
+                    data-other-target="#cf_hear_about_other_wrap"
+                    class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                          focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300"
+                  >
+                    <option value=""></option>
+                    <option value="direct">Contacted Directly by HobbyCon</option>
+                    <option value="social">Social Media</option>
+                    <option value="web">Google/Web Search</option>
+                    <option value="referral">Referral</option>
+                    <option value="other">Other</option>
+                  </select>
+
+                  <!-- Only shows when "Other" is selected -->
+                  <div id="cf_hear_about_other_wrap" class="mt-3 hidden">
+                    <label for="cf_hear_about_other" class="block text-sm font-semibold text-slate-900 mb-2">
+                      Please specify *
+                    </label>
+                    <input
+                      id="cf_hear_about_other"
+                      name="hear_about_other"
+                      type="text"
+                      class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                            focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300"
+                      placeholder="Tell us where you found us…"
+                    />
+                  </div>
+
+                  <!-- Only shows when "Referral" is selected -->
+                  <div id="cf_hear_about_referral_wrap" class="mt-3 hidden">
+                    <label for="cf_hear_about_referral" class="block text-sm font-semibold text-slate-900 mb-2">
+                      Who referred you? *
+                    </label>
+                    <input
+                      id="cf_hear_about_referral"
+                      name="hear_about_referral"
+                      type="text"
+                      class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                            focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300"
+                      placeholder="Name, Organization"
+                    />
+                  </div>
+                </div>
+
+                  <!-- Vendor Type (required) -->
+                  <div>
+                    <label for="cf_vendor_type" class="block text-sm font-semibold text-slate-900 mb-2">
+                    Please select your vendor type *
+                    </label>
+                    <select
+                      id="cf_vendor_type"
+                      name="vendor_type"
+                      required
+                      data-other-select
+                      data-other-target="#cf_vendor_type_other_wrap"
+                      class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                            focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300"
+                    >
+                      <option value=""></option>
+                      <option value="club">Club/Community Organization</option>
+                      <option value="business">Business (Selling a product, service and/or promoting a brand)</option>
+                      <option value="nonprofit">Non-profit (501(c)(3) organization)</option>
+                      <option value="other">Other</option>
+                    </select>
+
+                      <!-- Only appears when "Other" is selected -->
+                    <div id="cf_vendor_type_other_wrap" class="mt-3 hidden">
+                      <label for="cf_vendor_type_other" class="block text-sm font-semibold text-slate-900 mb-2">
+                        Please specify *
+                      </label>
+                      <input
+                        id="cf_vendor_type_other"
+                        name="vendor_type_other"
+                        type="text"
+                        class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                              focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300"
+                        placeholder="Describe your vendor type…"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Vendor Identifiers (optional, self-selected) -->
+                  <div>
+                    <label class="block text-sm font-semibold text-slate-900 mb-3">
+                      Do any of these describe your business, club, or organization?
+                    </label>
+
+                    <p class="mt-2 mb-4 text-xs text-slate-500">
+                      Optional. Select any that apply. These may be shown publicly
+                      alongside your listing so attendees can find vendors they
+                      want to support. Leave blank to skip.
+                    </p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+
+                      <label class="hc-check">
+                        <input type="checkbox" name="identifiers[]" value="aapi">
+                        <span>Asian/AAPI-owned</span>
+                      </label>
+
+                      <label class="hc-check">
+                        <input type="checkbox" name="identifiers[]" value="black">
+                        <span>Black-owned</span>
+                      </label>
+
+                      <label class="hc-check">
+                        <input type="checkbox" name="identifiers[]" value="indigenous">
+                        <span>Indigenous-owned</span>
+                      </label>
+
+                      <label class="hc-check">
+                        <input type="checkbox" name="identifiers[]" value="latino">
+                        <span>Latino/Hispanic-owned</span>
+                      </label>
+
+                      <label class="hc-check">
+                        <input type="checkbox" name="identifiers[]" value="lgbtq">
+                        <span>LGBTQ+-owned</span>
+                      </label>
+
+                      <label class="hc-check">
+                        <input type="checkbox" name="identifiers[]" value="minority">
+                        <span>Minority-owned</span>
+                      </label>
+
+                      <label class="hc-check">
+                        <input type="checkbox" name="identifiers[]" value="sustainable">
+                        <span>Sustainable/Eco-friendly</span>
+                      </label>
+
+                      <label class="hc-check">
+                        <input type="checkbox" name="identifiers[]" value="veteran">
+                        <span>Veteran-owned</span>
+                      </label>
+
+                      <label class="hc-check">
+                        <input type="checkbox" name="identifiers[]" value="woman">
+                        <span>Woman-owned</span>
+                      </label>
+
+                    </div>
+                  </div>
+
+                  <!-- Primary Hobby Category (required) -->
+                  <div>
+                    <label class="block text-sm font-semibold text-slate-900 mb-2">
+                    Please select a PRIMARY hobby category *
+                    <a 
+                      href="/#hobby-categories"
+                      target="_blank"
+                      rel="noopener"
+                      class="ml-2 text-sm font-medium text-purple-600 hover:text-purple-800 underline underline-offset-4"
+                    >
+                      View categories →
+                    </a>
+                  </label>
+
+
+                    <select
+                      id="cf_hobby_category"
+                      name="hobby_category"
+                      required
+                      data-other-select
+                      data-other-target="#cf_hobby_category_other_wrap"
+                      class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                            focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300"
+                    >
+                      <option value=""></option>
+                      <option value="art">Arts & Design</option>
+                      <option value="collecting">Collecting & Curating</option>
+                      <option value="crafting">DIY & Crafting</option>
+                      <option value="food">Food & Beverage</option>
+                      <option value="games">Games & Puzzles</option>
+                      <option value="meetups">Meetups & Connections</option>
+                      <option value="performance">Performance & Stage</option>
+                      <option value="science">Science, Tech & Tinkering</option>
+                      <option value="sports">Sports & Movement</option>
+                      <option value="volunteering">Volunteering & Service</option>
+                    </select>
+                  </div>
+
+                    <!-- Only appears when "Other" is selected -->
+                    <div id="cf_hobby_category_other_wrap" class="mt-3 hidden">
+                      <label for="cf_hobby_category_other" class="block text-sm font-semibold text-slate-900 mb-2">
+                        Please specify *
+                      </label>
+                      <input
+                        id="cf_hobby_category_other"
+                        name="hobby_category_other"
+                        type="text"
+                        class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                              focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300"
+                        placeholder="Describe your hobby category…"
+                      />
+                    </div>
+
+              <!-- Hobby Subcategories (conditional) -->
+              <div id="cfSubcategoryWrap" class="hidden mt-4">
+                <label class="block text-sm font-semibold text-slate-900 mb-2">
+                  Please select one or more hobby subcategories *
+                </label>
+
+                <p class="mt-2 mb-4 text-xs text-slate-500">
+                  At least one hobby is required. Add as many as you need.
+                </p>
+
+                <!-- rows get injected here -->
+                <div id="cfSubcatList" class="space-y-3"></div>
+
+                <button
+                  type="button"
+                  id="cfAddSubcategoryBtn"
+                  class="mt-3 text-sm font-semibold text-purple-700 hover:text-purple-900 underline underline-offset-4"
+                >
+                  + Add another subcategory
+                </button>
+
+                <p class="mt-2 text-xs text-slate-500">
+                      
+                </p>
+              </div>
+
+              <!-- Hidden “option libraries” (you already have these; keep them hidden) -->
+              <div id="cfSubcategoryLibraries" class="hidden">
+                
+                <!-- ARTS & DESIGN -->
+                <select data-subcat="art" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                        focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300">
+                  <option value=""></option>
+                                    <option value="anime">Anime/Manga</option>
+                                    <option value="architecture">Architecture</option>
+                                    <option value="balloondecor">Balloon Decorating</option>
+                                    <option value="calligraphy">Calligraphy</option>
+                                    <option value="comics">Comic/Character Sketching</option>
+                                    <option value="digitalartanimation">Digital Illustration & Animation</option>
+                                    <option value="drawing">Drawing/Illustration</option>
+                                     <option value="embroidery">Embroidery</option>
+                                    <option value="engraving">Engraving</option>
+                                    <option value="facepainting">Face Painting</option>
+                                    <option value="fashion">Fashion</option>
+                                    <option value="glassart">Glass Art</option>
+                                    <option value="glassblowing">Glass Blowing</option>
+                                    <option value="graffiti">Graffiti/Street Art</option>
+                                    <option value="jewelry">Jewelry Making & Design</option>
+                                    <option value="instrument">Musical Instrument</option>
+                                    <option value="musicproducing">Music Producing</option>
+                                    <option value="nails">Nail Art</option>
+                                    <option value="painting">Painting</option>
+                                    <option value="photography">Photography/Film</option>
+                                    <option value="printmaking">Printmaking</option>
+                                    <option value="pyrography">Pyrography/Woodburning</option>
+                                    <option value="screenwriting">Screenwriting & Scripts</option>
+                                    <option value="sculpting">Sculpting</option>
+                                    <option value="sewing">Sewing</option>
+                                    <option value="musiccomposing">Song Composing/Music Theory</option>
+                                    <option value="tattoo">Tattoo Art</option>
+                                    <option value="welding">Welding/Soldering/Metalworking</option>
+                                    <option value="woodworking">Wood Turning/Working</option>
+                                    <option value="journaling">Writing & Journaling</option>
+                                    <option value="other">Other</option>
+                </select>
+
+                <!-- COLLECTING -->
+                <select data-subcat="collecting" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                        focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300">
+                  <option value=""></option>
+                  <option value="figurines">Action Figures & Toys</option>
+                  <option value="antiques">Antiques</option>
+                  <option value="birdwatching">Bird Watching</option>
+                  <option value="coins">Coin Collecting</option>
+                  <option value="entomology">Entomology/Insect Collecting</option>
+                  <option value="flowerarranging">Flower Arranging</option>
+                  <option value="foraging">Foraging</option>
+                  <option value="furniturerestoration">Furniture Restoration/Upcycling</option>
+                  <option value="gardening">Gardening</option>
+                  <option value="history">History</option>
+                  <option value="locksmith">Locksmith</option>
+                  <option value="metaldetecting">Metal Detecting</option>
+                  <option value="minerals">Minerals & Crystals</option>
+                  <option value="modelsminiatures">Model Building & Miniature Painting</option>
+                  <option value="speciesplants">Native Species & Plant Identification</option>
+                  <option value="origami">Origami</option>
+                  <option value="paleontology">Paleontology/Fossil Hunting</option>
+                  <option value="paperarchiving">Paper Archiving</option>
+                  <option value="pinsstickers">Pins & Stickers</option>
+                  <option value="reading">Reading/Books</option>
+                  <option value="retrogames">Retro Games & Consoles</option>
+                  <option value="seashells">Seashell Collecting</option>
+                  <option value="stationerystamps">Stationery & Stamps</option>
+                  <option value="thrifting">Thrifting/Vintage Clothes Collecting</option>
+                  <option value="tradingcards">Trading Cards (Sports, Games, etc.)</option>
+                  <option value="tradingtrinkets">Trinket Trading</option>
+                  <option value="vintagecameras">Vintage Cameras</option>
+                  <option value="vinylrecords">Vinyl Records & Music</option>
+                  <option value="other">Other</option>
+                </select>
+
+                <!-- DIY & CRAFTING -->
+                <select data-subcat="crafting" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                        focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300">
+                  <option value=""></option>
+                  <option value="bedazzlingbeads">Bedazzling, Beads, & Rhinestone Art</option>
+                  <option value="bookbinding">Bookbinding</option>
+                  <option value="braidinghair">Braiding/Hair</option>
+                  <option value="candle">Candle Making</option>
+                  <option value="scrapbooking">Collage/Scrapbooking/Vision Boards</option>
+                  <option value="embroidery">Embroidery</option>
+                  <option value="flowerarranging">Flower Arranging</option>
+                  <option value="furniturerestoration">Furniture Restoration/Upcycling</option>
+                  <option value="glassart">Glass Art</option>
+                  <option value="glassblowing">Glass Blowing</option>
+                  <option value="assortedhandmade">Handmade Assorted Crafts</option>
+                  <option value="clay">Handmade Clay Creations</option>
+                  <option value="beauty">Homemade Beauty Products</option>
+                  <option value="illustrations">Illustrations & Paper Goods</option>
+                  <option value="incense">Incense Crafts & History</option>
+                  <option value="charmbar">Jewelry Charm Bar</option>
+                  <option value="jewelry">Jewelry Making & Design</option>
+                  <option value="knitcrochetmacrameweavingquilting">Knitting/Crochet/Macrame/Weaving/Quilting</option>
+                  <option value="leather">Leather Craft & Bag Making</option>
+                  <option value="origami">Origami</option>
+                  <option value="papermaking">Papermaking</option>
+                  <option value="perfume">Perfume/Fragrance Design</option>
+                  <option value="pipecleaner">Pipe Cleaner Art</option>
+                  <option value="resin">Polymer Clay & Resin Art</option>
+                  <option value="pottery">Pottery/Ceramics</option>
+                  <option value="slime">Slime Making</option>
+                  <option value="stationery">Stationery Design</option>
+                  <option value="tufting">Tufting</option>
+                  <option value="waxsealing">Wax Sealing</option>
+                  <option value="welding">Welding/Soldering/Metalworking</option>
+                  <option value="woodworking">Wood Turning/Working</option>
+                  <option value="other">Other</option>
+                </select>
+
+                <!-- FOOD -->
+                <select data-subcat="food" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                        focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300">
+                  <option value=""></option>
+                  <option value="baking">Baking</option>
+                  <option value="beverages">Beverages</option>
+                  <option value="cooking">Cooking</option>
+                  <option value="specialty">Specialty Foods</option>
+                  <option value="other">Other</option>
+                </select>
+
+                  <!-- GAMES & PUZZLES -->
+                <select data-subcat="games" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                        focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300">
+                  <option value=""></option>
+                  <option value="billiards">Billiards/Pool</option>
+                  <option value="boardgames">Board Games</option>
+                  <option value="cards">Cards</option>
+                  <option value="chess">Chess</option>
+                  <option value="darts">Darts</option>
+                  <option value="dominoes">Dominoes</option>
+                  <option value="escaperoom">Escape Room</option>
+                  <option value="gamedesign">Game Design</option>
+                  <option value="geocaching">Geocaching</option>
+                  <option value="larping">Live Action Role Play (LARP)</option>
+                  <option value="lrg">Live Reality Games</option>
+                  <option value="mahjong">Mahjong</option>
+                  <option value="puzzling">Puzzling</option>
+                  <option value="retrogames">Retro Games & Consoles</option>
+                  <option value="tabletopgames">Tabletop RPGs</option>
+                  <option value="tradingcardgames">Trading Card Games</option>
+                  <option value="trivia">Trivia</option>
+                  <option value="videogames">Video Games</option>
+                  <option value="vr">Virtual Reality</option>
+                  <option value="other">Other</option>
+                </select>
+
+                <!-- MEETUPS -->
+                <select data-subcat="meetups" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                        focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300">
+                  <option value=""></option>
+                  <option value="clubs">Social Clubs (gather people locally with a common interest/specific hobby)</option>
+                  <option value="networking">Networking Clubs (selective groups, dinner clubs, focus on relationship building)</option>
+                  <option value="community">Volunteering (gather for community service projects)</option>
+                  <option value="other">Other</option>
+                </select>
+
+                <!-- PERFORMANCE -->
+                <select data-subcat="performance" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                        focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300">
+                  <option value=""></option>
+                  <option value="acting">Acting</option>
+                  <option value="auctioneering">Auctioneering</option>
+                  <option value="balloons">Balloon Twisting & Entertainment</option>
+                  <option value="bubbles">Bubble Art & Entertainment</option>
+                  <option value="circus">Circus & Trapeze</option>
+                  <option value="comedy">Comedy/Stand Up/Improv</option>
+                  <option value="costume">Costume Design</option>
+                  <option value="dance">Dance</option>
+                  <option value="dj">DJ Mixing/Beat Making</option>
+                  <option value="drag">Drag</option>
+                  <option value="film">Film & Screenplays</option>
+                  <option value="gameshow">Game Show</option>
+                  <option value="liveband">Live Music</option>
+                  <option value="magic">Magic</option>
+                  <option value="marchingband">Marching Band</option>
+                  <option value="miming">Miming</option>
+                  <option value="instrument">Musical Instrument</option>
+                  <option value="aerial">Pole & Aerial Arts</option>
+                  <option value="puppetry">Puppetry/Ventriloquism</option>
+                  <option value="vocals">Singing, Choirs, & Vocals</option>
+                  <option value="poetry">Slam Poetry</option>
+                  <option value="ambientsound">Sound Bath/Ambient Creation</option>
+                  <option value="streetshow">Street Performing</option>
+                  <option value="tarot">Tarot & Palm Reading</option>
+                  <option value="theater">Theater Arts</option>
+                  <option value="other">Other</option>
+                </select>
+
+                <!-- SCIENCE/TECH -->
+                <select data-subcat="science" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                        focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300">
+                  <option value=""></option>
+                  <option value="3d">3D Printing</option>
+                  <option value="AI">AI & Automation</option>
+                  <option value="animals">Animal Education</option>
+                  <option value="aquascaping">Aquascaping/Reef Keeping</option>
+                  <option value="astronomy">Astronomy, Stargazing & Telescopes</option>
+                  <option value="beekeeping">Beekeeping</option>
+                  <option value="biomaterials">Biomaterials</option>
+                  <option value="circuitry">Circuitry</option>
+                  <option value="coding">Coding Languages & Basics</option>
+                  <option value="electronics">Computer & Gaming Accessories</option>
+                  <option value="digitalsculpt">Digital Sculpting</option>
+                  <option value="drone">Drone Piloting</option>
+                  <option value="ecosystems">Ecosystem Conservation</option>
+                  <option value="entomology">Entomology/Insect Collecting</option>
+                  <option value="keyboards">Mechanical Keyboard Modding</option>
+                  <option value="mods">Modding Game Systems</option>
+                  <option value="speciesplants">Native Species & Plant Identification</option>
+                  <option value="paleontology">Paleontology/Fossil Hunting</option>
+                  <option value="projectormapping">Projector Mapping</option>
+                  <option value="robotics">Robotics Kits</option>
+                  <option value="geology">Rock Tumbling & Geology</option>
+                  <option value="sciencefair">Science Fair</option>
+                  <option value="space">Space Exploration</option>
+                  <option value="survivalist">Survivalist Training</option>
+                  <option value="vr">Virtual Reality</option>
+                  <option value="watchrepair">Watch/Clock Repair (Horology)</option>
+                  <option value="other">Other</option>
+                </select>
+              
+                <!-- SPORTS -->
+                <select data-subcat="sports" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                        focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300">
+                  <option value=""></option>
+                  <option value="archery">Archery</option>
+                  <option value="axe">Axe Throwing</option>
+                  <option value="bowling">Bowling</option>
+                  <option value="dance">Dance</option>
+                  <option value="frisbee">Frisbee</option>
+                  <option value="gymnastics">Gymnastics</option>
+                  <option value="hiking">Hiking/Backpacking</option>
+                  <option value="kickball">Kickball</option>
+                  <option value="martialarts">Martial Arts</option>
+                  <option value="pickleball">Pickleball</option>
+                  <option value="pilates">Pilates</option>
+                  <option value="pingpong">Ping Pong/Table Tennis</option>
+                  <option value="climbing">Rock Climbing/Bouldering</option>
+                  <option value="rollerskate">Roller Skating & Inline Hockey</option>
+                  <option value="running">Running/Walking</option>
+                  <option value="sailing">Sailing</option>
+                  <option value="skateboarding">Skateboarding</option>
+                  <option value="softball">Softball</option>
+                  <option value="strength">Strength Training</option>
+                  <option value="surfing">Surfing</option>
+                  <option value="swordplay">Swordplay</option>
+                  <option value="teamsport">Team Sports</option>
+                  <option value="tennis">Tennis</option>
+                  <option value="trampoline">Trampoline Fitness</option>
+                  <option value="yoga">Yoga</option>
+                  <option value="other">Other</option>
+                </select>
+
+                <!-- VOLUNTEERING -->
+                <select data-subcat="volunteering" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                        focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300">
+                  <option value=""></option>
+                  <option value="other">Other</option>
+                </select>
+
+              </div>
+
+              <!-- Optional "Other" free-text (shared across rows) -->
+              <input
+                id="cf_primary_detail_other"
+                name="primary_detail_other"
+                type="text"
+                placeholder="Other (please specify)"
+                class="hidden mt-3 w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                      focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300"
+              />
+
+              <!-- Row template -->
+              <template id="cfSubcatRowTemplate">
+                <div class="flex items-start gap-2 ny-subcat-row">
+                  <!-- select gets injected here -->
+                  <div class="flex-1"></div>
+
+                  <button
+                    type="button"
+                    class="nyRemoveSubcat shrink-0 mt-1 h-10 w-10 rounded-xl border border-slate-200
+                          bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-900
+                          inline-flex items-center justify-center"
+                    aria-label="Remove subcategory"
+                    title="Remove"
+                  >
+                    ×
+                  </button>
+                </div>
+              </template>
+
+                <!-- Secondary Hobby Categories -->
+                <div>
+                  <label class="block text-sm font-semibold text-slate-900 mb-3">
+                    Only if necessary, select additional hobby categories
+                  </label>
+
+                    <p class="mt-2 mb-4 text-xs text-slate-500">
+                  Additional hobby categories are not required. Skip or add up to 2.
+                </p>
+
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+
+                    <label class="hc-check">
+                      <input type="checkbox" name="second_category[]" value="art">
+                      <span>Arts & Design</span>
+                    </label>
+
+                    <label class="hc-check">
+                      <input type="checkbox" name="second_category[]" value="collecting">
+                      <span>Collecting & Curating</span>
+                    </label>
+
+                    <label class="hc-check">
+                      <input type="checkbox" name="second_category[]" value="crafting">
+                      <span>DIY & Crafting</span>
+                    </label>
+
+                    <label class="hc-check">
+                      <input type="checkbox" name="second_category[]" value="food">
+                      <span>Food & Beverage</span>
+                    </label>
+
+                    <label class="hc-check">
+                      <input type="checkbox" name="second_category[]" value="games">
+                      <span>Games & Puzzles</span>
+                    </label>
+
+                    <label class="hc-check">
+                      <input type="checkbox" name="second_category[]" value="meetups">
+                      <span>Meetups & Connections</span>
+                    </label>
+
+                    <label class="hc-check">
+                      <input type="checkbox" name="second_category[]" value="performance">
+                      <span>Performance & Stage</span>
+                    </label>
+
+                    <label class="hc-check">
+                      <input type="checkbox" name="second_category[]" value="science">
+                      <span>Science, Tech & Tinkering</span>
+                    </label>
+
+                    <label class="hc-check">
+                      <input type="checkbox" name="second_category[]" value="sports">
+                      <span>Sports & Movement</span>
+                    </label>
+
+                    <label class="hc-check">
+                      <input type="checkbox" name="second_category[]" value="volunteering">
+                      <span>Volunteering & Service</span>
+                    </label>
+
+                    <label class="hc-check">
+                      <input type="checkbox" name="second_category[]" value="other">
+                      <span>Other</span>
+                    </label>
+
+                  </div>
+                </div>
+
+            <!-- Experience Type (required) -->
+            <div>
+              <label for="cf_experience_type" class="block text-sm font-semibold text-slate-900 mb-2">
+                Please select how you want to participate in HobbyCon *
+              </label>
+
+              <!-- FIRST dropdown is always visible -->
+              <select
+                id="cf_experience_type"
+                name="experience_type[]"
+                required
+                class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                      focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300"
+              >
+                <option value=""></option>
+                <option value="exhibitor">Exhibitor (Table on exhibit floor)</option>
+                <option value="meetup">Meetup Host (Gather hobbyists with a common interest)</option>
+                <option value="volunteering">Volunteering (Service activity)</option>
+                <option value="other">Other</option>
+              </select>
+
+              <!-- EXTRA rows get added here -->
+              <div id="cfExperienceExtraList" class="mt-3 space-y-3"></div>
+
+              <button
+                type="button"
+                id="cfAddExperienceBtn"
+                class="mt-3 text-sm font-semibold text-purple-700 hover:text-purple-900 underline underline-offset-4 relative z-10 pointer-events-auto"
+              >
+                + Add another participation type
+              </button>
+
+              <template id="cfExperienceRowTemplate">
+                <div class="flex items-start gap-2 ny-exp-row">
+                  <select
+                    name="experience_type[]"
+                    class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                          focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300"
+                  >
+                    <option value=""></option>
+                    <option value="exhibitor">Exhibitor (Table on exhibit floor)</option>
+                    <option value="meetup">Meetup Host (Gather hobbyists with a common interest)</option>
+                    <option value="volunteering">Volunteering (Service activity)</option>
+                    <option value="other">Other</option>
+                  </select>
+
+                  <button
+                    type="button"
+                    class="nyRemoveExperience shrink-0 mt-1 h-10 w-10 rounded-xl border border-slate-200
+                          bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-900
+                          inline-flex items-center justify-center"
+                    aria-label="Remove participation type"
+                    title="Remove"
+                  >
+                    ×
+                  </button>
+                </div>
+              </template>
+            </div>
+
+
+                  <!-- Description (required) -->
+                  <div>
+                    <label for="cf_vendor_description" class="block text-sm font-semibold text-slate-900 mb-2">
+                      Please tell us more about your idea(s) for HobbyCon based on your previous selection(s). Describe interactive or unique ideas you hope to bring to HobbyCon with your participation. *
+                    </label>
+                    <textarea
+                      id="cf_vendor_description"
+                      name="vendor_description"
+                      rows="5"
+                      required
+                      class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                            focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300"
+                    ></textarea>
+                    <p class="mt-2 text-xs text-slate-500">
+                      Example: what you sell or do, your audience, previous experience and what your booth would look like
+                    </p>
+                  </div>
+
+                  <!-- Additional (optional) -->
+                  <div>
+                    <label for="cf_additional" class="block text-sm font-semibold text-slate-900 mb-2">
+                      Please include any additional questions, comments, or information here.
+                    </label>
+                    <input
+                      type="text"
+                      id="cf_additional"
+                      name="additional"
+                      placeholder=""
+                      class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                            focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300"
+                    />
+                  </div>
+
+                  </div>
+
+                <!-- Submit -->
+                <div class="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                  <button
+                    id="vendorFormCFSubmit"
+                    type="submit"
+                    class="hc-btn hc-btn-primary px-8 py-4"
+                  >
+                    Submit Application
+                    <i data-feather="arrow-right" class="w-4 h-4"></i>
+                  </button>
+
+                  <p id="vendorFormCFThanks" class="hidden text-emerald-700 font-semibold">
+                    Thanks! We've received your application.
+                  </p>
+
+                  <p id="vendorFormCFError" class="hidden text-rose-700 font-semibold">
                     Something went wrong. Please try again, or email info@hobbycon.com.
                   </p>
                 </div>

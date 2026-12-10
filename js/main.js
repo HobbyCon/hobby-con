@@ -1229,6 +1229,14 @@ document.addEventListener("DOMContentLoaded", () => {
         error: "vendorFormNYError"
       },
       {
+        btn: "toggleVendorFormCF",
+        panel: "vendorFormPanelCF",
+        caret: "toggleVendorFormCFCaret",
+        form: "vendorFormCF",
+        thanks: "vendorFormCFThanks",
+        error: "vendorFormCFError"
+      },
+      {
         btn: "togglePartnershipForm",
         panel: "partnershipFormPanel",
         caret: "togglePartnershipFormCaret",
@@ -1296,7 +1304,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             if (res.ok) {
-              if (window.gtag) gtag('event', c.form === 'vendorFormNY' ? 'vendor_application' : 'partnership_inquiry');
+              if (window.gtag) gtag('event', c.form.startsWith('vendorForm') ? 'vendor_application' : 'partnership_inquiry');
               form.reset();
               if (thanks) thanks.classList.remove("hidden");
             } else {
@@ -1321,7 +1329,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     boxes.forEach(box => {
       box.addEventListener("change", function () {
-        const checked = document.querySelectorAll('input[name="second_category[]"]:checked');
+        const checked = this.form.querySelectorAll('input[name="second_category[]"]:checked');
         if (checked.length > 2) {
           this.checked = false;
           alert("You may select up to 2 categories.");
@@ -1367,16 +1375,16 @@ document.addEventListener("DOMContentLoaded", () => {
 // - options depend on primary
 // Uses hidden "library" selects: <select data-subcat="art">...</select>
 // -----------------------------
-(function () {
-  const primary = document.getElementById("ny_hobby_category");
+["ny", "cf"].forEach(function (p) {
+  const primary = document.getElementById(p + "_hobby_category");
   if (!primary) return;
 
-  const wrap = document.getElementById("nySubcategoryWrap");
-  const list = document.getElementById("nySubcatList");
-  const addBtn = document.getElementById("nyAddSubcategoryBtn");
-  const libraries = document.getElementById("nySubcategoryLibraries");
-  const rowTemplate = document.getElementById("nySubcatRowTemplate");
-  const otherInput = document.getElementById("ny_primary_detail_other"); // optional
+  const wrap = document.getElementById(p + "SubcategoryWrap");
+  const list = document.getElementById(p + "SubcatList");
+  const addBtn = document.getElementById(p + "AddSubcategoryBtn");
+  const libraries = document.getElementById(p + "SubcategoryLibraries");
+  const rowTemplate = document.getElementById(p + "SubcatRowTemplate");
+  const otherInput = document.getElementById(p + "_primary_detail_other"); // optional
 
   if (!wrap || !list || !addBtn || !libraries || !rowTemplate) return;
 
@@ -1495,18 +1503,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // run once on load (handles back button / prefilled)
   if (primary.value) showForCategory(primary.value);
-})();
+});
 
 // -----------------------------
 // F) Experience Type (NY) - first dropdown stays, + adds extra rows
 // -----------------------------
-(function () {
-  const addBtn = document.getElementById("nyAddExperienceBtn");
-  const list = document.getElementById("nyExperienceExtraList");
-  const template = document.getElementById("nyExperienceRowTemplate");
-
-  // quick sanity log
-  console.log("[Experience] elements:", { addBtn: !!addBtn, list: !!list, template: !!template });
+["ny", "cf"].forEach(function (p) {
+  const addBtn = document.getElementById(p + "AddExperienceBtn");
+  const list = document.getElementById(p + "ExperienceExtraList");
+  const template = document.getElementById(p + "ExperienceRowTemplate");
 
   if (!addBtn || !list || !template) return;
 
@@ -1522,7 +1527,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   addBtn.addEventListener("click", addRow);
-})();
+});
 
 // G. RETREAT ACKNOWLEDGEMENT: require "Open PDF" click before enabling agreement checkbox
 (() => {
@@ -1878,7 +1883,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // than duplicating that logic here.
 // ===============================
 (function () {
-  var panels = ["vendorFormPanelNY", "partnershipFormPanel"]
+  var panels = ["vendorFormPanelNY", "vendorFormPanelCF", "partnershipFormPanel"]
     .map(function (id) { return document.getElementById(id); })
     .filter(function (el) { return !!el; });
 
