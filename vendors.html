@@ -207,7 +207,7 @@
           <h2 class="text-3xl md:text-5xl font-bold text-slate-900 leading-[1.05]">
             Vendor Applications
           </h2>
-          <p class="mt-4 text-base md:text-lg text-slate-600 leading-relaxed hc-sub">
+          <p class="mt-4 text-base md:text-lg text-slate-600 leading-relaxed">
             We're so excited to partner with diverse vendors to create a vibrant and engaging experience!
           </p>
         </div>    
@@ -280,12 +280,12 @@
             <button
               type="button"
               id="toggleVendorFormCF"
-              class="shrink-0 hc-btn hc-btn-primary px-6 py-3 text-base"
+              class="shrink-0 rounded-full px-6 py-3 text-base font-semibold border-2 border-slate-200 bg-white text-slate-400 cursor-default"
               aria-expanded="false"
               aria-controls="vendorFormPanelCF"
+              disabled
             >
-              Apply
-              <i data-feather="arrow-up-right" class="w-4 h-4"></i>
+              Coming Soon
             </button>
           </div>
         </div>
@@ -1383,16 +1383,18 @@
             <div class="w-full">
               <form
                 id="vendorFormCF"
-                action="https://script.google.com/macros/s/AKfycby5pCWl6tMEGQ1_j9ZvEt7ORmQVct6nl0cYeUcS5k0EZ3RKjy2uBTWA6Y_29mCz0ERi/exec"
+                action=""
                 method="POST"
                 class="mt-6 p-0 md:p-0"
               >
                 <!-- Identifies which event this submission is for -->
                 <input type="hidden" name="eventType" value="HobbyCon Club Fair" />
-                <!-- Must match SHARED_SECRET in the vendor application Apps Script.
+                <!-- TODO: Club Fair needs its OWN Apps Script. Put its /exec URL in action,
+                     its secret in token, then re-enable the card's Apply button.
+                     Must match SHARED_SECRET in that script.
                      Not secret from the user (it is in page source) - it only
                      deters drive-by bots. -->
-                <input type="hidden" name="token" value="TXr0IKaqLf4ryhE9IPqAcoWDOvAd3lJW" />
+                <input type="hidden" name="token" value="jh2mRNxQMT9AVojUdWrOBmDo6HOHUy5Y" />
                 <!-- Anti-spam honeypot. Off-screen rather than display:none, which the
                      better form-fillers know to skip. Named "fax" on purpose: "website"
                      is a real field on this page, and reusing it here would throw away
@@ -1804,7 +1806,7 @@
               <div id="cfSubcategoryLibraries" class="hidden">
                 
                 <!-- ARTS & DESIGN -->
-                <select data-subcat="art" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                <select name="primary_detail" data-subcat="art" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
                         focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300">
                   <option value=""></option>
                                     <option value="anime">Anime/Manga</option>
@@ -1841,7 +1843,7 @@
                 </select>
 
                 <!-- COLLECTING -->
-                <select data-subcat="collecting" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                <select name="primary_detail" data-subcat="collecting" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
                         focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300">
                   <option value=""></option>
                   <option value="figurines">Action Figures & Toys</option>
@@ -1876,7 +1878,7 @@
                 </select>
 
                 <!-- DIY & CRAFTING -->
-                <select data-subcat="crafting" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                <select name="primary_detail" data-subcat="crafting" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
                         focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300">
                   <option value=""></option>
                   <option value="bedazzlingbeads">Bedazzling, Beads, & Rhinestone Art</option>
@@ -1914,7 +1916,7 @@
                 </select>
 
                 <!-- FOOD -->
-                <select data-subcat="food" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                <select name="primary_detail" data-subcat="food" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
                         focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300">
                   <option value=""></option>
                   <option value="baking">Baking</option>
@@ -1925,7 +1927,7 @@
                 </select>
 
                   <!-- GAMES & PUZZLES -->
-                <select data-subcat="games" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                <select name="primary_detail" data-subcat="games" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
                         focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300">
                   <option value=""></option>
                   <option value="billiards">Billiards/Pool</option>
@@ -1951,7 +1953,7 @@
                 </select>
 
                 <!-- MEETUPS -->
-                <select data-subcat="meetups" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                <select name="primary_detail" data-subcat="meetups" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
                         focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300">
                   <option value=""></option>
                   <option value="clubs">Social Clubs (gather people locally with a common interest/specific hobby)</option>
@@ -1961,7 +1963,7 @@
                 </select>
 
                 <!-- PERFORMANCE -->
-                <select data-subcat="performance" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                <select name="primary_detail" data-subcat="performance" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
                         focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300">
                   <option value=""></option>
                   <option value="acting">Acting</option>
@@ -1993,7 +1995,7 @@
                 </select>
 
                 <!-- SCIENCE/TECH -->
-                <select data-subcat="science" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                <select name="primary_detail" data-subcat="science" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
                         focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300">
                   <option value=""></option>
                   <option value="3d">3D Printing</option>
@@ -2026,7 +2028,7 @@
                 </select>
               
                 <!-- SPORTS -->
-                <select data-subcat="sports" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                <select name="primary_detail" data-subcat="sports" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
                         focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300">
                   <option value=""></option>
                   <option value="archery">Archery</option>
@@ -2058,7 +2060,7 @@
                 </select>
 
                 <!-- VOLUNTEERING -->
-                <select data-subcat="volunteering" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
+                <select name="primary_detail" data-subcat="volunteering" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900
                         focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300">
                   <option value=""></option>
                   <option value="other">Other</option>

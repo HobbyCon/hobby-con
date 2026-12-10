@@ -619,3 +619,15 @@ details > summary::marker {
   -webkit-transform: translateZ(0);
 }
 
+
+
+/* ---------------------------
+   Descriptive text under headers (Gaegu)
+--------------------------- */
+.hc-sub {
+  font-family: "Gaegu", "Segoe Print", cursive;
+  font-size-adjust: 0.43;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  word-spacing: -0.2em;
+}
