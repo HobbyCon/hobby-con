@@ -230,9 +230,9 @@
             </div>
 
             <div class="mt-7 flex flex-col sm:flex-row gap-3">
-              <a href="#signup" class="hc-btn hc-btn-primary px-7 py-4 inline-flex items-center gap-2">
-                Sign Up Now <i data-feather="arrow-right" class="w-4 h-4"></i>
-              </a>
+              <span class="px-7 py-4 inline-flex items-center rounded-full text-base font-semibold border-2 border-slate-200 bg-white text-slate-400 cursor-default">
+                Sign Ups Closed
+              </span>
 
               <a href="#schedule" class="hc-btn hc-btn-ghost px-7 py-4 inline-flex items-center gap-2">
                 View Schedule <i data-feather="calendar" class="w-4 h-4"></i>
@@ -245,7 +245,7 @@
             <div class="rounded-2xl bg-white border border-slate-200 p-4">
               <div class="text-xs text-slate-500">PRICE</div>
               <div class="mt-1 font-semibold text-slate-900">$75 per day</div>
-              <div class="text-sm text-slate-600">Limited seats</div>
+              <div class="text-sm text-slate-600">Sign ups closed</div>
             </div>
             <div class="rounded-2xl bg-white border border-slate-200 p-4">
               <div class="text-xs text-slate-500">FOOD</div>
@@ -307,107 +307,12 @@
                SHARED_SECRET in the script. It is visible in page source, so it only deters
                drive-by bots. -->
       <div id="signup" class="scroll-mt-6 mt-8 hc-card rounded-3xl p-7 md:p-8 border border-purple-200 bg-gradient-to-br from-purple-50 to-indigo-50">
-        <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Tournament Sign Up</h2>
+        <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Sign Ups Closed</h2>
         <p class="mt-2 text-sm text-slate-600">
-          Fill out the form and you will be taken straight to checkout
+          Sign ups for the tournament are now closed. Thank you to everyone who joined us!
         </p>
-
-        <form
-          id="tournamentSignupForm"
-          action="https://script.google.com/macros/s/AKfycbz3VusuBKnyad1unXczhTifXOlPgk-uwA1yNXDWFYB1uleUx0EPyR-UYlf9i48PQJ-kxw/exec"
-          method="POST"
-          class="mt-6 grid gap-5"
-          novalidate
-        >
-          <input type="hidden" name="token" value="7Kq2mXvR9tLpW4zNcB6yHsJd3eFgA8uQ" />
-
-          <!-- Anti-spam honeypot, off-screen rather than display:none -->
-          <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
-            <input type="text" name="fax" tabindex="-1" autocomplete="off" />
-          </div>
-          <input type="hidden" name="formElapsed" value="" />
-
-          <fieldset>
-            <legend class="block text-sm font-semibold text-slate-900 mb-2">Which day(s) are you attending? *</legend>
-            <div class="flex flex-wrap gap-2">
-              <label class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 bg-white text-sm font-semibold text-slate-700 cursor-pointer has-[:checked]:bg-purple-50 has-[:checked]:border-purple-300 has-[:checked]:text-purple-700"><input type="radio" name="day" value="Saturday, December 12" data-checkout="https://book.stripe.com/dRm4gy1RXb293mpdNvgnK0w" class="accent-purple-600" required /> Saturday, December 12</label>
-              <label class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 bg-white text-sm font-semibold text-slate-700 cursor-pointer has-[:checked]:bg-purple-50 has-[:checked]:border-purple-300 has-[:checked]:text-purple-700"><input type="radio" name="day" value="Sunday, December 13" data-checkout="https://book.stripe.com/7sY5kC7chb29e13gZHgnK0v" class="accent-purple-600" /> Sunday, December 13</label>
-              <label class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 bg-white text-sm font-semibold text-slate-700 cursor-pointer has-[:checked]:bg-purple-50 has-[:checked]:border-purple-300 has-[:checked]:text-purple-700"><input type="radio" name="day" value="Both days" data-checkout="https://book.stripe.com/00w00i9kpfip3mpgZHgnK0x" class="accent-purple-600" /> Both days</label>
-            </div>
-          </fieldset>
-
-          <div class="grid gap-5 md:grid-cols-2">
-            <div>
-              <label for="ts-name" class="block text-sm font-semibold text-slate-900 mb-2">Full name *</label>
-              <input id="ts-name" name="name" type="text" required autocomplete="name" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300" />
-            </div>
-            <div>
-              <label for="ts-email" class="block text-sm font-semibold text-slate-900 mb-2">Email *</label>
-              <input id="ts-email" name="email" type="email" required autocomplete="email" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300" />
-            </div>
-            <div>
-              <label for="ts-phone" class="block text-sm font-semibold text-slate-900 mb-2">Phone number *</label>
-              <input id="ts-phone" name="phone" type="tel" required autocomplete="tel" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300" />
-            </div>
-            <div>
-              <label for="ts-hear" class="block text-sm font-semibold text-slate-900 mb-2">How did you hear about us? *</label>
-              <select id="ts-hear" name="hearAbout" required class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300">
-                <option value=""></option>
-                <option value="Contacted directly by HobbyCon">Contacted directly by HobbyCon</option>
-                <option value="Social media">Social media</option>
-                <option value="Google/web search">Google/web search</option>
-                <option value="Friends/family">Friends/family</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
-          </div>
-
-          <fieldset>
-            <legend class="block text-sm font-semibold text-slate-900 mb-2">Would you like to be East? *</legend>
-            <div class="flex flex-wrap gap-2">
-              <label class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 bg-white text-sm font-semibold text-slate-700 cursor-pointer has-[:checked]:bg-purple-50 has-[:checked]:border-purple-300 has-[:checked]:text-purple-700"><input type="radio" name="east" value="Yes" class="accent-purple-600" required /> Yes</label>
-              <label class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 bg-white text-sm font-semibold text-slate-700 cursor-pointer has-[:checked]:bg-purple-50 has-[:checked]:border-purple-300 has-[:checked]:text-purple-700"><input type="radio" name="east" value="No" class="accent-purple-600" /> No</label>
-              <label class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 bg-white text-sm font-semibold text-slate-700 cursor-pointer has-[:checked]:bg-purple-50 has-[:checked]:border-purple-300 has-[:checked]:text-purple-700"><input type="radio" name="east" value="No preference" class="accent-purple-600" /> No preference</label>
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend class="block text-sm font-semibold text-slate-900 mb-2">Will you bring your own Mahjong set? *</legend>
-            <div class="flex flex-wrap gap-2">
-              <label class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 bg-white text-sm font-semibold text-slate-700 cursor-pointer has-[:checked]:bg-purple-50 has-[:checked]:border-purple-300 has-[:checked]:text-purple-700"><input type="radio" name="ownSet" value="Yes" class="accent-purple-600" required /> Yes, I will bring my own set</label>
-              <label class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-slate-200 bg-white text-sm font-semibold text-slate-700 cursor-pointer has-[:checked]:bg-purple-50 has-[:checked]:border-purple-300 has-[:checked]:text-purple-700"><input type="radio" name="ownSet" value="No" class="accent-purple-600" /> No, I need one provided</label>
-            </div>
-          </fieldset>
-
-          <div>
-            <label for="ts-allergies" class="block text-sm font-semibold text-slate-900 mb-2">Food allergies or dietary restrictions *</label>
-            <input id="ts-allergies" name="allergies" type="text" required placeholder="Enter None if you have none" class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-300 focus:border-purple-300" />
-          </div>
-
-          <label class="flex items-start gap-3 rounded-2xl bg-slate-50 border border-slate-200 p-4 text-sm text-slate-700 leading-relaxed cursor-pointer">
-            <input type="checkbox" name="acknowledged" value="Yes" required class="mt-1 h-4 w-4 shrink-0 accent-purple-600" />
-            <span>
-              I understand I am participating at my own risk and release HobbyCon from liability for injury
-              or loss to the extent permitted by law. I also consent to HobbyCon photographing or filming
-              the event and using the images to promote HobbyCon. *
-            </span>
-          </label>
-
-          <div>
-            <button
-              type="submit"
-              class="hc-btn hc-btn-primary px-7 py-3 inline-flex items-center justify-center gap-2 whitespace-nowrap"
-            >
-              Submit and go to checkout <i data-feather="arrow-right" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </form>
-
-        <p id="tournamentSignupThanks" class="hidden mt-4 text-sm font-semibold text-emerald-700">
-          Thank you! Taking you to checkout...
-        </p>
-        <p id="tournamentSignupError" class="hidden mt-4 text-sm font-semibold text-red-600">
-          Something went wrong. Please try again, or contact us directly
+        <p class="mt-4 text-sm text-slate-600">
+          Questions? <a href="/contact" class="font-semibold text-purple-600 hover:text-purple-800 underline underline-offset-4 transition">Contact us</a>
         </p>
       </div>
           <!-- Property -->
@@ -878,9 +783,9 @@
         </p>
 
         <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
-          <a href="#signup" class="inline-flex w-52 h-16 items-center justify-center bg-white text-purple-700 text-lg font-bold px-10 py-5 rounded-full shadow-l hover:scale-105 hover:shadow-2xl transition-all duration-300">
-            SIGN UP
-          </a>
+          <span class="inline-flex w-52 h-16 items-center justify-center bg-white/70 text-purple-700 text-base font-bold px-6 py-5 rounded-full cursor-default">
+            SIGN UPS CLOSED
+          </span>
 
           <a href="contact" class="inline-flex items-center justify-center w-52 h-16 rounded-full font-bold text-lg text-white border-2 border-whitebg-transparent transition-all duration-300 hover:bg-white hover:text-purple-700 hover:scale-105">
             CONTACT US
