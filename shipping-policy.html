@@ -1,14 +1,18 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-5ZGXHXVQK5"></script>
+    <!-- Google Analytics (skipped when the browser sends a Global Privacy Control signal) -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-5ZGXHXVQK5');
+  if (navigator.globalPrivacyControl !== true) {
+    var gaTag = document.createElement("script");
+    gaTag.async = true;
+    gaTag.src = "https://www.googletagmanager.com/gtag/js?id=G-5ZGXHXVQK5";
+    document.head.appendChild(gaTag);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5ZGXHXVQK5');
+  }
 </script>
 
     <meta charset="UTF-8" />
@@ -17,7 +21,7 @@
     <title>Shipping Policy | HOBBY NATION LLC</title>
     <meta
       name="description"
-      content="Shipping and fulfillment policy for event tickets and digital delivery from YOUR BUSINESS NAME."
+      content="Shipping and fulfillment policy for event tickets and digital delivery from HOBBY NATION LLC (HobbyCon)."
     />
     <meta name="robots" content="index,follow" />
     <link rel="icon" href="/favicon.ico" sizes="any">

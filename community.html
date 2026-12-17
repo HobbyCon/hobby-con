@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-5ZGXHXVQK5"></script>
+    <!-- Google Analytics (skipped when the browser sends a Global Privacy Control signal) -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-5ZGXHXVQK5');
+  if (navigator.globalPrivacyControl !== true) {
+    var gaTag = document.createElement("script");
+    gaTag.async = true;
+    gaTag.src = "https://www.googletagmanager.com/gtag/js?id=G-5ZGXHXVQK5";
+    document.head.appendChild(gaTag);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5ZGXHXVQK5');
+  }
 </script>
 
     <meta charset="UTF-8" />
@@ -19,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Gaegu:wght@400;700&display=swap"
       rel="stylesheet"
     />
 
@@ -218,7 +222,7 @@
           Stay in the Loop
         </h1>
 
-        <p class="mt-4 text-white/90 text-base md:text-lg max-w-xl leading-relaxed">
+        <p class="mt-4 text-white/90 text-base md:text-lg max-w-xl leading-relaxed hc-sub">
           Join our email list & be the first to know about new releases
         </p>
       </div>
@@ -301,7 +305,7 @@
         <h2 class="text-3xl md:text-4xl font-bold text-slate-900">
           Get Connected
         </h2>
-        <p class="mt-3 text-base md:text-lg text-slate-600 leading-relaxed max-w-3xl">
+        <p class="mt-3 text-base md:text-lg text-slate-600 leading-relaxed max-w-3xl hc-sub">
           Follow along, join the group chat, and volunteer with us!
         </p>
       </div>
@@ -505,7 +509,7 @@
       Find Our Puzzle Library 🧩
     </h2>
 
-    <p class="mt-4 text-base md:text-lg text-slate-600 leading-relaxed max-w-3xl">
+    <p class="mt-4 text-base md:text-lg text-slate-600 leading-relaxed max-w-3xl hc-sub">
       We installed the first free outdoor puzzle library in all 5 boroughs! It's a
       take-one-and-leave-one lending library for puzzles in McCarren Park.
     </p>
@@ -525,7 +529,7 @@
   <h2 class="text-3xl md:text-4xl font-bold text-slate-900 text-center md:text-left">
     Come Curious
   </h2>
-  <p class="mt-4 text-base md:text-lg text-slate-600 max-w-4xl leading-relaxed text-center md:text-left md:max-w-6xl mx-auto md:mx-0">
+  <p class="mt-4 text-base md:text-lg text-slate-600 max-w-4xl leading-relaxed text-center md:text-left md:max-w-6xl mx-auto md:mx-0 hc-sub">
   Explore all our hobby categories designed to spark creativity, connection, and discovery
 </p>
 
@@ -673,7 +677,7 @@
           Help Build HobbyCon
         </h2>
 
-        <p class="mt-4 text-slate-700 leading-relaxed">
+        <p class="mt-4 text-slate-700 leading-relaxed hc-sub">
           Your support helps us secure venues, book creators, and build
           unforgettable experiences from the ground up
         </p>
@@ -734,7 +738,7 @@
               Join the HobbyCon Community
             </h2>
 
-            <p class="text-white/90 text-base md:text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
+            <p class="text-white/90 text-base md:text-lg mb-10 max-w-2xl mx-auto leading-relaxed hc-sub">
               We can’t wait to welcome you into the HobbyCon experience
             </p>
 

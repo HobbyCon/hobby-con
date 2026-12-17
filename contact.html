@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-5ZGXHXVQK5"></script>
+    <!-- Google Analytics (skipped when the browser sends a Global Privacy Control signal) -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-5ZGXHXVQK5');
+  if (navigator.globalPrivacyControl !== true) {
+    var gaTag = document.createElement("script");
+    gaTag.async = true;
+    gaTag.src = "https://www.googletagmanager.com/gtag/js?id=G-5ZGXHXVQK5";
+    document.head.appendChild(gaTag);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5ZGXHXVQK5');
+  }
 </script>
 
     <meta charset="UTF-8" />
@@ -19,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Gaegu:wght@400;700&display=swap"
       rel="stylesheet"
     />
 
@@ -207,7 +211,7 @@
           <h2 class="text-3xl md:text-5xl font-bold text-slate-900 leading-[1.05]">
             Contact Information
           </h2>
-          <p class="mt-4 text-base md:text-lg text-slate-600 leading-relaxed">
+          <p class="mt-4 text-base md:text-lg text-slate-600 leading-relaxed hc-sub">
             Have a question, idea, or hobby request? Connect with us!
           </p>
         </div>
@@ -455,7 +459,7 @@
           <div class="grid md:grid-cols-12 gap-8 items-center">
             <div class="md:col-span-7">
               <h2 class="text-3xl md:text-4xl font-bold text-slate-900">Join Our Free Community</h2>
-              <p class="mt-4 text-slate-700 leading-relaxed">
+              <p class="mt-4 text-slate-700 leading-relaxed hc-sub">
                 HobbyCon is building year-round connection: hobby groups, local meetups, and ongoing discovery
               </p>
               <div class="mt-6 flex flex-col sm:flex-row gap-3">

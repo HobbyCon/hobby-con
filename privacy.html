@@ -1,14 +1,18 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-5ZGXHXVQK5"></script>
+    <!-- Google Analytics (skipped when the browser sends a Global Privacy Control signal) -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-5ZGXHXVQK5');
+  if (navigator.globalPrivacyControl !== true) {
+    var gaTag = document.createElement("script");
+    gaTag.async = true;
+    gaTag.src = "https://www.googletagmanager.com/gtag/js?id=G-5ZGXHXVQK5";
+    document.head.appendChild(gaTag);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5ZGXHXVQK5');
+  }
 </script>
 
     <meta charset="UTF-8" />
@@ -17,7 +21,7 @@
     <title>Privacy Policy | HOBBY NATION LLC</title>
     <meta
       name="description"
-      content="Privacy Policy describing how YOUR BUSINESS NAME collects, uses, and shares information."
+      content="Privacy Policy describing how HOBBY NATION LLC (HobbyCon) collects, uses, and shares information."
     />
     <meta name="robots" content="index,follow" />
 
@@ -223,32 +227,56 @@
           </section>
 
           <!-- 6 -->
-          <section class="space-y-4 mb-10">
+          <section id="cookies" class="space-y-4 mb-10">
             <h2 class="text-2xl font-semibold">
               6) Cookies &amp; Similar Technologies
             </h2>
             <p class="text-gray-700 leading-relaxed">
-              We use cookies and similar technologies to operate the Site,
-              remember preferences, understand usage, and support
-              marketing/analytics (where applicable).
+              Cookies are small files a website saves in your browser. We use
+              them, and similar technologies, to understand how the Site is
+              used.
             </p>
-            <ul class="list-disc pl-6 text-gray-700 space-y-2">
-              <li>
-                <strong>Essential cookies:</strong> required for basic
-                functionality.
-              </li>
-              <li>
-                <strong>Performance/analytics cookies:</strong> help us
-                understand usage.
-              </li>
-              <li>
-                <strong>Marketing cookies:</strong> used to personalize ads (if
-                enabled).
-              </li>
-            </ul>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm text-gray-700 border border-gray-200 rounded-xl">
+                <caption class="sr-only">Cookies used on hobbycon.com</caption>
+                <thead class="bg-gray-50">
+                  <tr>
+                    <th scope="col" class="p-3 font-semibold">Name</th>
+                    <th scope="col" class="p-3 font-semibold">Provider</th>
+                    <th scope="col" class="p-3 font-semibold">Purpose</th>
+                    <th scope="col" class="p-3 font-semibold">Lasts</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-t border-gray-200 align-top">
+                    <td class="p-3">_ga, _ga_G-5ZGXHXVQK5</td>
+                    <td class="p-3">Google Analytics</td>
+                    <td class="p-3">Counts visitors and shows which pages are viewed, so we can improve the Site.</td>
+                    <td class="p-3">Up to 2 years</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
             <p class="text-gray-700 leading-relaxed">
-              You can manage cookies through your browser settings. Disabling
-              cookies may impact certain features of the Site.
+              We do not use advertising or marketing cookies on the Site, and we
+              do not sell your personal information.
+            </p>
+            <p class="text-gray-700 leading-relaxed">
+              <strong>Your choices.</strong> If your browser sends a Global
+              Privacy Control signal, we do not load Google Analytics. You can
+              also block or delete cookies in your browser settings, or install
+              Google's
+              <a class="underline" href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Analytics opt-out browser add-on</a>.
+              Blocking cookies may affect some features of the Site.
+            </p>
+            <p class="text-gray-700 leading-relaxed">
+              <strong>Other services.</strong> Our pages load fonts and code
+              libraries from outside providers (such as Google Fonts and content
+              delivery networks). Your browser sends them your IP address to
+              fetch these files. They are needed to show the page and we do not
+              use them to track you. Links to Eventbrite, Instagram, Facebook
+              and TikTok take you to those sites, which have their own cookie
+              rules once you leave ours.
             </p>
           </section>
 

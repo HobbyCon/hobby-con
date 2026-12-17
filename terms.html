@@ -1,14 +1,18 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-5ZGXHXVQK5"></script>
+    <!-- Google Analytics (skipped when the browser sends a Global Privacy Control signal) -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-5ZGXHXVQK5');
+  if (navigator.globalPrivacyControl !== true) {
+    var gaTag = document.createElement("script");
+    gaTag.async = true;
+    gaTag.src = "https://www.googletagmanager.com/gtag/js?id=G-5ZGXHXVQK5";
+    document.head.appendChild(gaTag);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5ZGXHXVQK5');
+  }
 </script>
 
     <meta charset="UTF-8" />
@@ -369,8 +373,33 @@
           </section>
 
           <!-- 17 -->
+          <section id="accessibility" class="space-y-4 mb-10">
+            <h2 class="text-2xl font-semibold">17) Accessibility</h2>
+            <p class="text-gray-700 leading-relaxed">
+              HobbyCon wants everyone to be able to use this Site and attend our
+              events. We work toward the Web Content Accessibility Guidelines
+              (WCAG) 2.1 Level AA, including text alternatives for images,
+              readable color contrast, labeled forms and buttons, and pages that
+              work with a keyboard and screen readers.
+            </p>
+            <p class="text-gray-700 leading-relaxed">
+              Some parts of the Site may not yet meet these guidelines, and
+              content from other providers, such as ticketing pages on
+              Eventbrite, is outside our control. If you have trouble using any
+              part of the Site, or need information or event details in another
+              format, email
+              <a class="underline" href="mailto:info@hobbycon.com"
+                >info@hobbycon.com</a
+              >
+              with the page address and a description of the problem. We aim to
+              reply within 5 business days and will work with you to fix the
+              problem or give you the information another way.
+            </p>
+          </section>
+
+          <!-- 18 -->
           <section class="space-y-4">
-            <h2 class="text-2xl font-semibold">17) Contact Us</h2>
+            <h2 class="text-2xl font-semibold">18) Contact Us</h2>
             <p class="text-gray-700 leading-relaxed">
               Questions about these Terms? Contact us at
               <a class="underline" href="mailto:info@hobbycon.com"
